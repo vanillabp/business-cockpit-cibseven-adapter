@@ -27,7 +27,7 @@ extension SPI of `adapter-platform-integration`, on the cockpit's `extensions-co
 [VanillaBP CIB seven adapter](https://github.com/vanillabp/cibseven-adapter). All of them are still
 snapshots, so this repository is one too.
 
-It is built and tested with `io.vanillabp:cibseven-adapter` 2.0.0-3.0-SNAPSHOT and CIB seven 3.0.0.
+It is built and tested with `io.vanillabp:cibseven-adapter` 2.0.1-3.0-SNAPSHOT and CIB seven 3.0.0.
 The adapter carries the CIB seven minor in its version, and this extension pins the same CIB seven
 release the adapter pins (decision 2 in the repository's [`DECISIONS.md`](./DECISIONS.md)).
 
