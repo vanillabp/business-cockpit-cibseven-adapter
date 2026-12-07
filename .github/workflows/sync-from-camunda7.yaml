@@ -13,11 +13,6 @@ name: Sync from the Camunda 7 extension
 # The CI of the Camunda 7 extension knows nothing of this repository, and it should not: a red
 # sync here must never hold up a change there.
 "on":
-  schedule:
-    # after the nightly build of this repository (01:59 UTC) and the chain check of
-    # business-cockpit (02:13 UTC), and not at the minute of the sync of the CIB seven adapter
-    # (03:47 UTC), so the runners of the nights do not overlap
-    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       camunda7-ref:
