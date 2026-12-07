@@ -44,11 +44,11 @@
     <maven.compiler.release>21</maven.compiler.release>
     <jacoco.version>0.8.16</jacoco.version>
     <lombok.version>1.18.48</lombok.version>
-    <adapter-platform.version>2.0.0-SNAPSHOT</adapter-platform.version>
+    <adapter-platform.version>2.0.1-SNAPSHOT</adapter-platform.version>
     <!-- the VanillaBP CIB seven adapter this extension plugs into: it names the processing
          context the extension is wired with, and its engine is the one the extension adds its
          listeners to -->
-    <cibseven-adapter.version>2.0.0-3.0-SNAPSHOT</cibseven-adapter.version>
+    <cibseven-adapter.version>2.0.1-3.0-SNAPSHOT</cibseven-adapter.version>
     <cibseven.version>3.0.0</cibseven.version>
     <!-- the Business Cockpit itself: extensions-commons is the platform-neutral half of
          this extension and is consumed as a published artifact, never copied -->
