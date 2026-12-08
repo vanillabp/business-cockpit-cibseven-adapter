@@ -19,17 +19,14 @@
   </modules>
 
   <properties>
-    <!-- modules of tests only: nothing to install, publish or document. See decision 5 in the
+    <!-- this aggregator only: nothing to install, publish or document. Its modules take the
+         platform parents and say the same in their own POMs. See decisions 5 and 8 in the
          repository's DECISIONS.md. -->
     <maven.install.skip>true</maven.install.skip>
     <maven.deploy.skip>true</maven.deploy.skip>
     <skip.central.release>true</skip.central.release>
     <maven.source.skip>true</maven.source.skip>
     <maven.javadoc.skip>true</maven.javadoc.skip>
-    <!-- the Camunda 7 adapter and the Business Cockpit extension for it, which the tests run
-         next to this one -->
-    <camunda7-adapter.version>2.0.1-SNAPSHOT</camunda7-adapter.version>
-    <camunda7-extension.version>1.0.0-SNAPSHOT</camunda7-extension.version>
   </properties>
 
   <build>
@@ -39,8 +36,8 @@
           <!-- the profile 'central-portal' of the release parent brings
                central-publishing-maven-plugin, which stages every module of the reactor, even
                one with 'skip.central.release'. The plugin also stops the whole publish when a
-               module assigns no file, so each module here builds its empty jar and leaves it
-               out here. -->
+               module assigns no file, so this aggregator leaves itself out here, and each of
+               its modules does the same in its own POM. -->
           <groupId>org.sonatype.central</groupId>
           <artifactId>central-publishing-maven-plugin</artifactId>
           <configuration>
