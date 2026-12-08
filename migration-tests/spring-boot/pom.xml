@@ -2,10 +2,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <!-- The Spring Boot parent of this repository, for the Spring Boot BOM: the root POM imports
+       no platform BOM. migration-tests/pom.xml only aggregates this module. See decision 8 in
+       the repository's DECISIONS.md. -->
   <parent>
     <groupId>io.vanillabp.businesscockpit</groupId>
-    <artifactId>businesscockpit-cibseven-adapter-migration-tests</artifactId>
+    <artifactId>businesscockpit-cibseven-adapter-spring-boot-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../../spring-boot-parent/pom.xml</relativePath>
   </parent>
 
   <artifactId>businesscockpit-cibseven-adapter-migration-tests-spring-boot</artifactId>
@@ -29,6 +33,19 @@
   </developers>
 
   <properties>
+    <!-- a module of tests only: nothing to install, publish or document. The parent is the
+         platform parent, not the POM of migration-tests, so these stand here and in the
+         other module of migration-tests. See decisions 5 and 8 in the repository's
+         DECISIONS.md. -->
+    <maven.install.skip>true</maven.install.skip>
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <skip.central.release>true</skip.central.release>
+    <maven.source.skip>true</maven.source.skip>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <!-- the Camunda 7 adapter and the Business Cockpit extension for it, which the tests run
+         next to this one. Keep both in step with the other module of migration-tests. -->
+    <camunda7-adapter.version>2.0.1-SNAPSHOT</camunda7-adapter.version>
+    <camunda7-extension.version>1.0.0-SNAPSHOT</camunda7-extension.version>
     <!-- no coverage: the module 'spring-boot' already runs the code of this extension, and the
          Camunda 7 extension is not ours to measure. The empty agent keeps Surefire's inherited
          '@{jacoco.agent}' resolvable. See decision 5 in the repository's DECISIONS.md. -->
@@ -92,4 +109,24 @@
     </dependency>
   </dependencies>
 
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <!-- the profile 'central-portal' of the release parent brings
+               central-publishing-maven-plugin, which stages every module of the reactor, even
+               one with 'skip.central.release'. The plugin also stops the whole publish when a
+               module assigns no file, so this module builds its empty jar and leaves it out
+               here. -->
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <configuration>
+            <excludeArtifacts>
+              <excludeArtifact>${project.artifactId}</excludeArtifact>
+            </excludeArtifacts>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
 </project>
