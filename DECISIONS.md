@@ -193,3 +193,31 @@ variable, so the builds go back to Maven Central without a push should GitHub Pa
 
 **Where it is referred to:** the addendum line of decision 6. `CONTRIBUTING.md` describes the
 same, and `.github/maven/settings.xml` and the workflows say it in their comments.
+
+### 8. A version which a platform BOM manages gets no pin here, and the POMs follow that rule through the sync
+
+Decision 22 of the Camunda 7 extension holds here through decision 1. In short: a library which the
+Spring Boot BOM or the Quarkus BOM manages gets no version of ours. A Spring Boot module imports
+only the Spring Boot BOM, and a Quarkus module imports only the Quarkus BOM. A module which both
+platforms use, `core` here, imports neither BOM. Where it needs a version, it pins the older of the
+two versions the BOMs manage, and uses only API which both versions have. A pin of our own has a
+comment right at the pin, which says why it is there and what has to happen before it can go. This
+entry says how the rule reaches this repository, because here most POMs are not ours to edit.
+
+**The POMs made from the Camunda 7 extension change there.** The root POM and the POMs of `core`,
+`spring-boot`, `quarkus` and `test-coverage-report` come from the sync (decision 3). The new parent
+POMs for each platform, the removal of `h2.version.quarkus` and the pins of `core` are made in the
+Camunda 7 extension, and the next sync brings them here. A change made here first meets a conflict
+at that merge, or it is lost. Until the sync brings them, the root POM still imports both BOMs, the
+Spring Boot BOM first, and the Quarkus modules still pin H2 to the version of the Quarkus BOM.
+
+**The POMs of `migration-tests` move in the same merge.** They are written in this repository alone
+(decision 5), so the sync does not change them. They inherit from the root POM, and they keep their
+shape until the root POM changes. The merge which brings the platform parents also moves them:
+`migration-tests/spring-boot` takes the Spring Boot BOM, `migration-tests/quarkus` takes the Quarkus
+BOM, and the H2 pin of `migration-tests/quarkus` goes away.
+
+**Renovate leaves the older-of-two pins alone.** Such a version moves when the older of the two
+BOMs moves, never on its own. `renovate.json` belongs to this repository and is not synced, so it
+has a rule of its own for the files which will hold those pins: `core/pom.xml` and
+`test-coverage-report/coverage-gate/pom.xml`.
