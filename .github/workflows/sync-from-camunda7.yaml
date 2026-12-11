@@ -62,7 +62,7 @@ jobs:
       # the Maven the other workflows use, see publish-snapshots.yaml for why it is not the 3.10
       # of the runner image
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       - uses: actions/setup-java@v6
         with:
           java-version: 25
@@ -77,7 +77,7 @@ jobs:
             maven-${{ hashFiles('**/pom.xml') }}-
             maven-
       # the cache above can hold old snapshots of our own, so they go and Maven fetches the newest
-      - uses: ./.github/actions/forget-cached-snapshots
+      - uses: vanillabp/maven-release-parent/.github/actions/forget-cached-snapshots@main
       - name: Make the code again from the Camunda 7 extension
         id: sync
         env:
