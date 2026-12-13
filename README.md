@@ -27,9 +27,29 @@ extension SPI of `adapter-platform-integration`, on the cockpit's `extensions-co
 [VanillaBP CIB seven adapter](https://github.com/vanillabp/cibseven-adapter). All of them are still
 snapshots, so this repository is one too.
 
-It is built and tested with `io.vanillabp:cibseven-adapter` 2.0.1-3.0-SNAPSHOT and CIB seven 3.0.0.
-The adapter carries the CIB seven minor in its version, and this extension pins the same CIB seven
-release the adapter pins (decision 2 in the repository's [`DECISIONS.md`](./DECISIONS.md)).
+Which CIB seven and which adapter it is built for is in
+[Supported CIB seven version](#supported-cib-seven-version).
+
+## Supported CIB seven version
+
+|  Extension version   | CIB seven adapter version | CIB seven version it was built and tested with |
+|----------------------|---------------------------|------------------------------------------------|
+| `1.0.1-3.0-SNAPSHOT` | `2.0.1-3.0`               | 3.0.0                                          |
+| `1.0.0`              | `2.0.1-3.0`               | 3.0.0                                          |
+
+From 1.0.1 on, the version of this extension carries the CIB seven minor, like the version of the
+[CIB seven adapter](https://github.com/vanillabp/cibseven-adapter#supported-cib-seven-version)
+does: `1.0.1-3.0` is version 1.0.1 of the extension for CIB seven 3.0. The extension uses engine
+classes which CIB seven may change in any minor, so it fits one minor only. Pick the extension
+whose minor is the minor of your adapter. 1.0.0 was released before the suffix and is for CIB
+seven 3.0.
+
+The root POM asks for the adapter in its version and pins CIB seven in the property
+`cibseven.version`, at the release the adapter pins. There is one line of this extension, and it
+follows the minor of the adapter (decision 2 in the repository's [`DECISIONS.md`](./DECISIONS.md)).
+An application may use a patch release of CIB seven, but not another minor. The
+[README of the adapter](https://github.com/vanillabp/cibseven-adapter#supported-cib-seven-version)
+says why.
 
 ## What is here
 
@@ -132,6 +152,11 @@ names that repository, and reading it needs no login.
 Snapshots of this repository go to the snapshot repository of Maven Central through the pipeline
 described below, and releases go to Maven Central under the groupId `io.vanillabp.businesscockpit`,
 like the rest of the Business Cockpit.
+
+The POMs which go out are flattened. Each one names every version itself and has no parent, so
+an application needs nothing else of this repository to resolve it. The parent POMs
+`businesscockpit-cibseven-adapter-parent`, `businesscockpit-cibseven-adapter-spring-boot-parent`
+and `businesscockpit-cibseven-adapter-quarkus-parent` are not uploaded to Maven Central.
 
 ## How the code is made
 
