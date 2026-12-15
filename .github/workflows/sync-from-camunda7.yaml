@@ -45,6 +45,10 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # The 30 runs from 19 November to 15 December took 6.6 minutes at the longest
+    # and 1.4 in the median: a night with nothing new to build ends early. 40
+    # minutes is about six times the longest.
+    timeout-minutes: 40
     permissions:
       contents: write
       pull-requests: write

@@ -60,6 +60,11 @@ jobs:
   publish:
     if: "${{ vars.VANILLABP_PUBLISH == 'true' }}"
     runs-on: ubuntu-latest
+    # The 30 runs from 14 November to 15 December took 8.2 minutes at the longest
+    # and 6.5 in the median. 45 minutes is five times the longest. A publish which
+    # hangs also holds up every later publish of main, and the night, which wait in
+    # the same group.
+    timeout-minutes: 45
     permissions:
       contents: read
       # writes the snapshots to GitHub Packages of this repository and reads those of the
@@ -154,6 +159,9 @@ jobs:
       name: github-pages
       url: "${{ steps.deployment.outputs.page_url }}"
     runs-on: ubuntu-latest
+    # 2.4 minutes at the longest and a few seconds in the median, over the same 30
+    # runs as the job above.
+    timeout-minutes: 15
     needs: publish
     steps:
       - name: Deploy to GitHub Pages
