@@ -34,7 +34,7 @@ Which CIB seven and which adapter it is built for is in
 
 |  Extension version   | CIB seven adapter version | CIB seven version it was built and tested with |
 |----------------------|---------------------------|------------------------------------------------|
-| `1.0.1-3.0-SNAPSHOT` | `2.0.1-3.0`               | 3.0.0                                          |
+| `1.0.1-3.0-SNAPSHOT` | `2.0.2-3.0-SNAPSHOT`      | 3.0.0                                          |
 | `1.0.0`              | `2.0.1-3.0`               | 3.0.0                                          |
 
 From 1.0.1 on, the version of this extension carries the CIB seven minor, like the version of the
