@@ -165,10 +165,11 @@ description: >-
   The Camunda 7 extension pins Camunda in the property 'camunda.version'. This extension pins
   the CIB seven version the CIB seven adapter pins, in a property of the same name the adapter
   uses. The adapter carries the CIB seven minor in its own version, so the extension asks for
-  that version.
+  that version. This extension carries the same minor in its own version.
 recipeList:
-  # The CIB seven minor of the CIB seven adapter. A new minor is raised here and in the
-  # adapter version below together, when the adapter raises it.
+  # The CIB seven minor of the CIB seven adapter. A new minor is raised here, in the adapter
+  # version below and in the version of this extension at the end, all together, when the
+  # adapter raises it.
   - org.openrewrite.text.FindAndReplace:
       find: '<camunda.version>[^<]*</camunda.version>'
       replace: '<cibseven.version>3.0.0</cibseven.version>'
@@ -189,6 +190,18 @@ recipeList:
       caseSensitive: true
       regex: true
       filePattern: pom.xml
+  # The version of this extension carries the CIB seven minor as well, for instance
+  # '1.0.1-3.0-SNAPSHOT', see decision 2 in the repository's DECISIONS.md. The Camunda 7
+  # extension has the same version without it. A module names that version twice: as its own
+  # version in the root POM, and as the version of its parent in every other POM. Both follow
+  # an artifactId of the extension, which is still 'businesscockpit-camunda7-adapter...' here,
+  # because this runs before the rule 'camunda7' -> 'cibseven' below.
+  - org.openrewrite.text.FindAndReplace:
+      find: '(<artifactId>businesscockpit-camunda7-adapter[a-z-]*</artifactId>\s*<version>\d+\.\d+\.\d+)(-SNAPSHOT)?</version>'
+      replace: '$1-3.0$2</version>'
+      caseSensitive: true
+      regex: true
+      filePattern: 'pom.xml;**/pom.xml'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.cockpit.cibseven.EngineNames
