@@ -39,14 +39,32 @@ change on `main` would meet the next sync.
 
 The extension uses engine classes below `.impl.`: the parse listener, the history event handler, the
 command context. CIB seven may change those in any minor. The adapter has the same problem, and it
-answers it with one line which follows the newest minor. So this extension has one line too. Its
-version moves with the other Business Cockpit extensions. If the adapter ever opens a second line
-for an older minor, this extension follows it the way the Camunda 8 extension follows the lines of
-the Camunda 8 adapter.
+answers it with one line which follows the newest minor. So this extension has one line too. If
+the adapter ever opens a second line for an older minor, this extension follows it the way the
+Camunda 8 extension follows the lines of the Camunda 8 adapter.
+
+From 1.0.1 on, the version of this extension carries the CIB seven minor as well, in the form of
+the adapter: `1.0.1-3.0` is version 1.0.1 of the extension for CIB seven 3.0. The extension is bound
+to one minor through the `.impl.` classes, just like the adapter. A user has to pick the extension
+which fits their adapter and their CIB seven, and the version alone tells them. The part before the
+dash still moves with the other Business Cockpit extensions. 1.0.0 was released without the minor
+and stays as it is on Maven Central. It was built for CIB seven 3.0.
+
+The version is written in three places, and all of them keep the minor:
+
+- The recipe writes the version of the Camunda 7 extension with the minor added into every POM it
+  makes, so a sync keeps it. It is the same minor the recipe pins in `cibseven.version`.
+- The POMs of `migration-tests` are written on `main`. They carry the same version by hand.
+- The release workflow raises the patch to the next snapshot and keeps what follows the first dash,
+  so a release of `1.0.1-3.0` leaves `1.0.2-3.0-SNAPSHOT` behind.
 
 *Changed on 2026-11-22 with the move to CIB seven 3.0. The adapter is now `2.0.0-3.0`, and the
 recipe pins `cibseven.version` at `3.0.0`. What the entry decides stays the same: one line, which
 follows the minor of the adapter.*
+
+*Changed on 2026-12-13: the version of the extension carries the CIB seven minor from 1.0.1 on.
+Before, it had no suffix, and it was to get one only once the adapter opened a second line. What
+the entry decides about the line stays the same: one line, which follows the minor of the adapter.*
 
 ### 3. The code is made from the Camunda 7 extension, and a merge brings each change over
 
