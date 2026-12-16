@@ -42,6 +42,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The 30 runs from 25 November to 15 December took 5.7 minutes at the longest and
+    # 4.9 in the median. 30 minutes is five times the longest. Without a limit a build
+    # which stops moving holds the runner for the six hours GitHub allows. The night
+    # calls this workflow, so this limit holds for its build as well.
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: read
