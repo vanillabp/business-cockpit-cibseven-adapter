@@ -25,7 +25,9 @@ name: Nightly build
 # (bin/close-resolved-issues.sh), and that is why every text here links its own run. The
 # same pattern as the nightly release-line matrix of business-cockpit-camunda8-adapter.
 # Where no such issue is open but a red push of main was reported in the last 24 hours, the
-# night comments on the issue of that push, see main-build-issue.yaml.
+# night comments on the issue of that push, see main-build-issue.yaml. A green night does the
+# same there when the newest text of that issue is a red report, so the issue says itself
+# that main built again.
 "on":
   workflow_dispatch:
 permissions:
@@ -231,16 +233,30 @@ jobs:
           fi
 
           # Green. Only worth saying where an issue is open and the last thing it was told
-          # was red, otherwise every quiet night would add a comment.
+          # was red, otherwise every quiet night would add a comment. Where the issue of the
+          # night is not open or was last told green, the issue of a red push of the same
+          # day is asked the same: a red night may have gone there, or the push alone was
+          # red. Without this comment that issue never says that main built again. The red
+          # report may come from the push, so both markers count, as in
+          # main-build-issue.yaml.
+          last_state() {
+            gh issue view "$1" --json body,comments \
+              | jq -r '[.body] + [.comments[].body] | last' \
+              | sed -n 's/.*\(nightly-build\|main-build\)-state: \([a-z]*\).*/\2/p' | tail -1
+          }
+          if [ -n "$number" ] && [ "$(last_state "$number")" != "red" ]; then
+            number=""
+          fi
+          if [ -z "$number" ]; then
+            number=$(same_day_push_issue)
+          fi
           [ -n "$number" ] || exit 0
-          last=$(gh issue view "$number" --json body,comments \
-            | jq -r '[.body] + [.comments[].body] | last' \
-            | sed -n 's/.*nightly-build-state: \([a-z]*\).*/\1/p' | tail -1)
-          [ "$last" = "red" ] || exit 0
+          [ "$(last_state "$number")" = "red" ] || exit 0
           {
             echo "Main built in the night against the newest snapshots."
             echo
             echo "- run: $RUN_URL"
+            echo "- trigger: the night, not a push to main"
             echo "- commit: $SERVER_URL/$GH_REPO/commit/$HEAD_SHA"
             echo
             echo "This does not close the issue. vanillabp/ops closes it once the newest run"
