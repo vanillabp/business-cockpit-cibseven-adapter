@@ -20,6 +20,29 @@ CIB seven is a fork of Camunda 7. It kept the API and moved the packages from `o
 [Business Cockpit adapter for Camunda 7](https://github.com/vanillabp/business-cockpit-camunda7-adapter),
 and it follows that repository by a merge, see [How the code is made](#how-the-code-is-made).
 
+1. [Status](#status)<br>
+   What runs today, and which snapshots it builds on.
+2. [Supported CIB seven version](#supported-cib-seven-version)<br>
+   Which CIB seven version each release was built and tested with.
+3. [What is here](#what-is-here)<br>
+   The modules and what each one holds.
+4. [What is deliberately absent](#what-is-deliberately-absent)<br>
+   What this extension does not have, the same as the Camunda 7 extension.
+5. [Running next to the Camunda 7 extension](#running-next-to-the-camunda-7-extension)<br>
+   How one application moves from Camunda 7 to CIB seven with both extensions.
+6. [Building](#building)<br>
+   How to build and test locally.
+7. [How the code is made](#how-the-code-is-made)<br>
+   How a script makes nearly all code from the Camunda 7 extension.
+8. [Test coverage](#test-coverage)<br>
+   Where the coverage reports are and where the build breaks.
+9. [What CI runs](#what-ci-runs)<br>
+   The workflows and the checks of a pull request.
+10. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+    Who develops VanillaBP.
+11. [License](#license)<br>
+    The license of the code.
+
 ## Status
 
 The extension runs on both platforms against a real embedded CIB seven engine. It builds on the
@@ -203,7 +226,10 @@ is part of a report. It prints what it measured on every run.
 
 ## What CI runs
 
-`build.yaml` builds and tests a pull request, in a group per pull request.
+`build.yaml` builds and tests a pull request, in a group per pull request. Its job
+`readme-toc-check` runs the shared check of
+[maven-release-parent](https://github.com/vanillabp/maven-release-parent). It fails a README with
+four or more `##` sections and no table of contents at its top. It does not check the anchors.
 
 `publish-snapshots.yaml` publishes the snapshot, and only for a push to `main`. It runs in a group
 of its own, one publish at a time, and a publish which is already running is never cancelled. It
